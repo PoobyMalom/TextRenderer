@@ -131,8 +131,8 @@ vector<int> calculateWindingDirections(const std::vector<uint16_t>& endPtsOfCont
 }
 
 int calculateWindingDirection(const Triangle& triangle) {
-    std::vector<int16_t> xCoordinates = {triangle.v0.x, triangle.v1.x, triangle.v2.x};
-    std::vector<int16_t> yCoordinates = {triangle.v0.y, triangle.v1.y, triangle.v2.y};
+    std::vector<int16_t> xCoordinates = {static_cast<int16_t>(triangle.v0.x), static_cast<int16_t>(triangle.v1.x), static_cast<int16_t>(triangle.v2.x)};
+    std::vector<int16_t> yCoordinates = {static_cast<int16_t>(triangle.v0.y), static_cast<int16_t>(triangle.v1.y), static_cast<int16_t>(triangle.v2.y)};
     return signedArea(xCoordinates, yCoordinates, 0, 2) < 0 ? 1 : 0;
 }
 

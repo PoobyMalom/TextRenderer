@@ -173,7 +173,7 @@ void drawSimpleGlyphLines(SDL_Renderer* renderer, const Glyph& glyph, FontTransf
     }
 }
 
-void drawTriangulatedGlyph(SDL_Renderer* renderer, const Glyph& glyph, int xOffset, int yOffset) {
+void drawTriangulatedGlyph(SDL_Renderer* renderer, const Glyph& glyph, int xOffset, int yOffset, SDL_Color color) {
     // Glyph::triangulateGlyph() (called once, at parse time) already did the
     // CDT work in glyph-local pixel space and picked each triangle's color.
     // Re-running the full pipeline here every frame was the original design
@@ -188,7 +188,7 @@ void drawTriangulatedGlyph(SDL_Renderer* renderer, const Glyph& glyph, int xOffs
             {triangle.v1.x + xOffset, triangle.v1.y + yOffset},
             {triangle.v2.x + xOffset, triangle.v2.y + yOffset}
         };
-        drawTriangle(renderer, translated, {0, 0, 0, 255});
+        drawTriangle(renderer, translated, color);
     }
 }
 

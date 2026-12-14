@@ -16,7 +16,8 @@ using namespace std;
 
 namespace {
 
-const float INITIAL_FONT_SIZE = 40.0;
+const float INITIAL_FONT_SIZE = 400.0;
+const SDL_Color TRIANGULATION_FILL_COLOR = {0, 0, 0, 255};
 const int SCREEN_WIDTH   = 1920 * 1.5;
 const int SCREEN_HEIGHT  = 1080 * 1.5;
 const int CANVAS_WIDTH   = 10000;
@@ -230,10 +231,10 @@ void drawGlyph(SDL_Renderer* renderer, Mode mode, const Glyph& glyph, const Glyp
             drawSimpleGlyphLines(renderer, glyph, ftrans, xOffset, yOffset);
             break;
         case Mode::Triangulated:
-            drawTriangulatedGlyph(renderer, glyph, xOffset, yOffset);
+            drawTriangulatedGlyph(renderer, glyph, xOffset, yOffset, TRIANGULATION_FILL_COLOR);
             break;
         case Mode::CombinedTriangulated:
-            drawTriangulatedGlyph(renderer, glyph, xOffset, yOffset);
+            drawTriangulatedGlyph(renderer, glyph, xOffset, yOffset, TRIANGULATION_FILL_COLOR);
             drawSimpleGlyphDashed(renderer, glyph, ftrans, xOffset, yOffset, GLYPH_THICKNESS);
             drawOnCurvePoints(renderer, glyph, ftrans, xOffset, yOffset);
             drawOffCurvePoints(renderer, glyph, ftrans, xOffset, yOffset);
@@ -315,7 +316,7 @@ int main(int argc, char* argv[]) {
 
     vector<Glyph> glyphs;
     try {
-        const string textToRender = "  a";
+        const string textToRender = "  THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG";
         glyphs = ttfFile.parseGlyphs(buffer, textToRender, view.ftrans);
     } catch (const std::exception& err) {
         cerr << "Error parsing glyphs: " << err.what() << '\n';

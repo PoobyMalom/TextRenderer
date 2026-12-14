@@ -1,4 +1,5 @@
 #include "geometry.h"
+#include <algorithm>
 #include <cmath>
 
 static inline int sign(long long v) { return (v > 0) - (v < 0); }

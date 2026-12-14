@@ -58,4 +58,17 @@ struct FontTransform {
   int toScreenY(int16_t fontUnits, int baselineY) const {
     return baselineY - static_cast<int>(toPixels(fontUnits));
   }
+
+  // Same as toPixels/toScreenY, for font-unit positions that fall between
+  // the integer grid (e.g. points created by splitting a quadratic curve in
+  // Glyph::triangulateGlyph). Deliberately the same float arithmetic as the
+  // int16_t versions, so an integer-valued input rounds to exactly the same
+  // pixel as it does everywhere else (outline drawing, etc.).
+  float toPixelsFractional(double fontUnits) const {
+    return static_cast<float>(fontUnits) * pixelsPerEm / unitsPerEm;
+  }
+
+  int toScreenYFractional(double fontUnits, int baselineY) const {
+    return baselineY - static_cast<int>(toPixelsFractional(fontUnits));
+  }
 };

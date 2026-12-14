@@ -310,8 +310,28 @@ bool sameVertexSet(const Triangle& a, const Triangle& b) {
 std::vector<Triangle> triangulateConstrained(const std::vector<Contour>& contours, const std::vector<Vertex>& extraVertices,
                                               const std::vector<Edge>& extraConstraints,
                                               const std::vector<Triangle>& expectedTriangles) {
-  std::vector<Vertex> vertices = flattenContours(contours);
-  vertices.insert(vertices.end(), extraVertices.begin(), extraVertices.end());
+  // Each distinct point is inserted exactly once. Inputs can legitimately
+  // repeat a point: two contours touching, a contour pinching back through
+  // one of its own points, two curves sharing a control point, or a control
+  // point landing on an on-curve point once everything is rounded to whole
+  // pixels at small sizes. Bowyer-Watson treats a re-inserted point as lying
+  // on the circumcircle of every triangle around its twin and re-fans that
+  // cavity into zero-area triangles with two identical corners (stray
+  // spikes). Constraint edges name vertices by coordinate, not by index, so
+  // they don't care which copy survived.
+  std::vector<Vertex> vertices;
+  std::unordered_set<Vertex, VertexHash> seenVertices;
+  auto addVertexOnce = [&](const Vertex& vertex) {
+    if (seenVertices.insert(vertex).second) {
+      vertices.push_back(vertex);
+    }
+  };
+  for (const Vertex& vertex : flattenContours(contours)) {
+    addVertexOnce(vertex);
+  }
+  for (const Vertex& vertex : extraVertices) {
+    addVertexOnce(vertex);
+  }
 
   std::vector<Edge> constraints = buildConstraintEdges(contours);
   constraints.insert(constraints.end(), extraConstraints.begin(), extraConstraints.end());
